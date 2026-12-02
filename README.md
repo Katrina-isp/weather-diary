@@ -27,7 +27,7 @@
 
 1. **Клонирование репозитория:**
    ```bash
-   git clone https://github.com/Katrina-isp/weather-diary
+   git clone -b develop https://github.com/Katrina-isp/weather-diary
    cd weather-diary
    ```
 
