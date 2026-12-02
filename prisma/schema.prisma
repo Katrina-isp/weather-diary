@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  login     String   @unique
+  password  String
+  role      String   @default("user") 
+  entries   Entry[]
+  createdAt DateTime @default(now())
+}
+
+model Location {
+  id      Int     @id @default(autoincrement())
+  city    String  @unique
+  country String?
+  entries Entry[]
+}
+
+model Entry {
+  id          Int      @id @default(autoincrement())
+  note        String
+  temperature Float
+  description String
+  createdAt   DateTime @default(now())
+  locationId  Int
+  location    Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  userId      Int?
+  user        User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model FeaturedCity {
+  id   Int    @id @default(autoincrement())
+  name String @unique
+}
